@@ -2,7 +2,7 @@ package fuzs.bettertridents.common.init;
 
 import com.mojang.serialization.Codec;
 import fuzs.bettertridents.common.BetterTridents;
-import fuzs.bettertridents.common.advancements.critereon.WetEntityPredicate;
+import fuzs.bettertridents.common.advancements.predicates.entity.WetEntityPredicate;
 import fuzs.bettertridents.common.world.entity.item.LoyalExperienceOrb;
 import fuzs.bettertridents.common.world.entity.item.LoyalItemEntity;
 import fuzs.puzzleslib.common.api.attachment.v4.DataAttachmentRegistry;

@@ -75,15 +75,9 @@ public class LoyalDropsHandler {
 
     public static void awardExperienceOrbs(ServerLevel level, Vec3 pos, int amount, Player player, int loyaltyLevel) {
         while (amount > 0) {
-            int i = ExperienceOrb.getExperienceValue(amount);
-            amount -= i;
-            level.addFreshEntity(new LoyalExperienceOrb(level,
-                    pos.x(),
-                    pos.y(),
-                    pos.z(),
-                    i,
-                    player.getUUID(),
-                    loyaltyLevel));
+            int value = ExperienceOrb.getExperienceValue(amount);
+            amount -= value;
+            level.addFreshEntity(new LoyalExperienceOrb(level, pos, value, player.getUUID(), loyaltyLevel));
         }
     }
 

@@ -1,4 +1,4 @@
-package fuzs.bettertridents.common.advancements.critereon;
+package fuzs.bettertridents.common.advancements.predicates.entity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

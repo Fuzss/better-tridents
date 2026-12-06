@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ModLootTables {
-    static final Map<Identifier, ResourceKey<LootTable>> LOOT_TABLE_INJECTIONS = new HashMap<>();
+    private static final Map<Identifier, ResourceKey<LootTable>> LOOT_TABLE_INJECTIONS = new HashMap<>();
     public static final ResourceKey<LootTable> ELDER_GUARDIAN_INJECTION = registerLootTableInjection(EntityTypes.ELDER_GUARDIAN.getDefaultLootTable()
             .orElseThrow());
 
@@ -22,11 +22,11 @@ public class ModLootTables {
         // NO-OP
     }
 
-    static ResourceKey<LootTable> registerLootTableInjection(ResourceKey<LootTable> resourceKey) {
-        ResourceKey<LootTable> newResourceKey = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
-                "inject/" + resourceKey.identifier().getPath());
-        LOOT_TABLE_INJECTIONS.put(resourceKey.identifier(), newResourceKey);
-        return newResourceKey;
+    private static ResourceKey<LootTable> registerLootTableInjection(ResourceKey<LootTable> originalKey) {
+        ResourceKey<LootTable> updatedKey = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+                "inject/" + originalKey.identifier().getPath());
+        LOOT_TABLE_INJECTIONS.put(originalKey.identifier(), updatedKey);
+        return updatedKey;
     }
 
     public static void onLootTableLoad(Identifier identifier, LootTable.Builder lootTable, HolderGetter.Provider registries) {

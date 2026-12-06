@@ -15,6 +15,14 @@ import net.minecraft.world.level.Level;
 public class LoyalItemEntity extends ItemEntity {
     private static final EntityDataAccessor<Byte> DATA_LOYALTY = SynchedEntityData.defineId(LoyalItemEntity.class,
             EntityDataSerializers.BYTE);
+    /**
+     * @see ItemEntity#LIFETIME
+     */
+    private static final int LIFETIME = 6000;
+    /**
+     * @see ItemEntity#INFINITE_LIFETIME
+     */
+    private static final int INFINITE_LIFETIME = -32768;
 
     public LoyalItemEntity(EntityType<? extends ItemEntity> entityType, Level level) {
         super(entityType, level);
@@ -27,11 +35,15 @@ public class LoyalItemEntity extends ItemEntity {
         this.age = itemEntity.getAge();
         this.bobOffs = itemEntity.bobOffs;
         this.setThrower(thrower);
+        setLoyaltyLevel(this.getEntityData(), DATA_LOYALTY, loyaltyLevel);
+    }
+
+    public static void setLoyaltyLevel(SynchedEntityData entityData, EntityDataAccessor<Byte> dataAccessor, int loyaltyLevel) {
         if (loyaltyLevel < 1) {
-            throw new IllegalStateException("Loyalty level missing from loyal item entity, was %s".formatted(
-                    loyaltyLevel));
+            throw new IllegalStateException("Loyalty level missing from loyal item entity, was " + loyaltyLevel);
         }
-        this.getEntityData().set(DATA_LOYALTY, (byte) loyaltyLevel);
+
+        entityData.set(dataAccessor, (byte) loyaltyLevel);
     }
 
     @Override
@@ -42,15 +54,16 @@ public class LoyalItemEntity extends ItemEntity {
 
     @Override
     public void tick() {
-        // just let super handle discarding an empty item
+        // Just let super handle discarding an empty item.
         if (!this.getItem().isEmpty()) {
             if (this.getOwner() instanceof Player player && EntitySelector.NO_SPECTATORS.test(player)) {
                 LoyalDropsHandler.tickLoyalEntity(this, player, this.getEntityData().get(DATA_LOYALTY));
-                // allow this to age, just in case something is wrong, so we don't stay in the world forever
-                if (this.getAge() != -32768) {
+                // Allow this to age, just in case something is wrong, so we don't stay in the world forever.
+                if (this.getAge() != INFINITE_LIFETIME) {
                     this.age++;
                 }
-                if (!this.level().isClientSide() && this.getAge() >= 6000) {
+
+                if (!this.level().isClientSide() && this.getAge() >= LIFETIME) {
                     this.discard();
                 }
             } else if (!this.level().isClientSide()) {

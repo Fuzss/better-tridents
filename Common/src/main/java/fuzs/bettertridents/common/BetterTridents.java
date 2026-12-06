@@ -6,6 +6,7 @@ import fuzs.bettertridents.common.handler.LoyalDropsHandler;
 import fuzs.bettertridents.common.handler.TridentAttachmentHandler;
 import fuzs.bettertridents.common.init.ModLootTables;
 import fuzs.bettertridents.common.init.ModRegistry;
+import fuzs.bettertridents.common.init.ModTags;
 import fuzs.puzzleslib.common.api.config.v3.ConfigHolder;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.common.api.core.v1.context.ItemComponentsContext;
@@ -16,10 +17,10 @@ import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingDropsCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingExperienceDropCallback;
 import fuzs.puzzleslib.common.api.event.v1.server.LootTableLoadCallback;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
@@ -53,9 +54,11 @@ public class BetterTridents implements ModConstructor {
         LivingDeathCallback.EVENT.register(TridentAttachmentHandler::onLivingDeath);
         LivingDropsCallback.EVENT.register(TridentAttachmentHandler::onLivingDrops);
         BuildCreativeModeTabContentsCallback.buildCreativeModeTabContents(CreativeModeTabs.INGREDIENTS)
-                .register((CreativeModeTab creativeModeTab, CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) -> {
-                    output.accept(ModRegistry.TRIDENT_FRAGMENT_ITEM.value());
-                });
+                .register(BetterTridents::onBuildCreativeModeTabContents);
+    }
+
+    private static void onBuildCreativeModeTabContents(CreativeModeTab tab, CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
+        output.accept(ModRegistry.TRIDENT_FRAGMENT_ITEM.value());
     }
 
     @Override
@@ -73,7 +76,8 @@ public class BetterTridents implements ModConstructor {
         context.registerItemComponentsPatch(Items.TRIDENT,
                 (DataComponentGetter components, DataComponentMap.Builder builder, HolderLookup.Provider registries, Item item) -> {
                     builder.set(DataComponents.REPAIRABLE,
-                            new Repairable(HolderSet.direct(Items.PRISMARINE_SHARD.builtInRegistryHolder())));
+                            new Repairable(registries.lookupOrThrow(Registries.ITEM)
+                                    .getOrThrow(ModTags.Items.REPAIRS_TRIDENT)));
                 });
     }
 

@@ -1,7 +1,7 @@
 package fuzs.bettertridents.common.handler;
 
 import fuzs.bettertridents.common.BetterTridents;
-import fuzs.bettertridents.common.advancements.critereon.WetEntityPredicate;
+import fuzs.bettertridents.common.advancements.predicates.entity.WetEntityPredicate;
 import fuzs.bettertridents.common.config.CommonConfig;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
