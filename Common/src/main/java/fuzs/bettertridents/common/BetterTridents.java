@@ -23,10 +23,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.AttackRange;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.enchantment.Repairable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,16 +67,19 @@ public class BetterTridents implements ModConstructor {
 
     @Override
     public void onRegisterItemComponentPatches(ItemComponentsContext context) {
-        if (!BetterTridents.CONFIG.getHolder(CommonConfig.class).isAvailable() || !BetterTridents.CONFIG.get(
-                CommonConfig.class).repairTridents) {
-            return;
-        }
-
         context.registerItemComponentsPatch(Items.TRIDENT,
                 (DataComponentGetter components, DataComponentMap.Builder builder, HolderLookup.Provider registries, Item item) -> {
-                    builder.set(DataComponents.REPAIRABLE,
-                            new Repairable(registries.lookupOrThrow(Registries.ITEM)
-                                    .getOrThrow(ModTags.Items.REPAIRS_TRIDENT)));
+                    if (BetterTridents.CONFIG.get(CommonConfig.class).repairTridents) {
+                        builder.set(DataComponents.REPAIRABLE,
+                                new Repairable(registries.lookupOrThrow(Registries.ITEM)
+                                        .getOrThrow(ModTags.Items.REPAIRS_TRIDENT)));
+                    }
+
+                    if (BetterTridents.CONFIG.get(CommonConfig.class).meleeJab) {
+                        builder.set(DataComponents.ATTACK_RANGE,
+                                new AttackRange(0.0F, 3.5F, 0.0F, 5.0F, 0.125F, 0.25F));
+                        builder.set(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 18));
+                    }
                 });
     }
 

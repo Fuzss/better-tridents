@@ -29,13 +29,17 @@ import java.util.Collection;
 public class LoyalDropsHandler {
 
     public static EventResult onLivingDrops(LivingEntity entity, DamageSource damageSource, Collection<ItemEntity> drops, boolean recentlyHit) {
-        if (!BetterTridents.CONFIG.get(ServerConfig.class).loyaltyCapturesDrops) return EventResult.PASS;
+        if (!BetterTridents.CONFIG.get(ServerConfig.class).loyaltyCapturesDrops) {
+            return EventResult.PASS;
+        }
+
         int loyaltyLevel = getLoyaltyLevel(damageSource);
         if (loyaltyLevel > 0) {
             for (ItemEntity itemEntity : drops) {
                 itemEntity = new LoyalItemEntity(itemEntity, damageSource.getEntity(), loyaltyLevel);
                 entity.level().addFreshEntity(itemEntity);
             }
+
             return EventResult.INTERRUPT;
         } else {
             return EventResult.PASS;
@@ -43,7 +47,10 @@ public class LoyalDropsHandler {
     }
 
     public static EventResult onLivingExperienceDrop(LivingEntity entity, @Nullable Player attackingPlayer, MutableInt droppedExperience) {
-        if (!BetterTridents.CONFIG.get(ServerConfig.class).loyaltyCapturesDrops) return EventResult.PASS;
+        if (!BetterTridents.CONFIG.get(ServerConfig.class).loyaltyCapturesDrops) {
+            return EventResult.PASS;
+        }
+
         DamageSource damageSource = ModRegistry.LAST_DAMAGE_SOURCE_ATTACHMENT_TYPE.get(entity);
         if (damageSource != null && damageSource.getEntity() instanceof Player player && !entity.level()
                 .isClientSide()) {
@@ -82,22 +89,19 @@ public class LoyalDropsHandler {
     }
 
     public static void tickLoyalEntity(Entity entity, Player owner, int loyaltyLevel) {
-
         // mostly copied from trident tick and item entity tick
         entity.xo = entity.getX();
         entity.yo = entity.getY();
         entity.zo = entity.getZ();
-
         entity.noPhysics = true;
         Vec3 vec3 = owner.getEyePosition().subtract(entity.position());
         entity.setPosRaw(entity.getX(), entity.getY() + vec3.y * 0.015 * loyaltyLevel, entity.getZ());
         if (entity.level().isClientSide()) {
             entity.yOld = entity.getY();
         }
+
         entity.setDeltaMovement(entity.getDeltaMovement().scale(0.95).add(vec3.normalize().scale(0.05 * loyaltyLevel)));
-
         entity.baseTick();
-
         if (!entity.onGround() || entity.getDeltaMovement().horizontalDistanceSqr() > 1.0E-5F
                 || (entity.tickCount + entity.getId()) % 4 == 0) {
             entity.move(MoverType.SELF, entity.getDeltaMovement());

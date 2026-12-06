@@ -9,5 +9,6 @@ dependencies {
 multiloader {
     mixins {
         mixin("ThrownTridentMixin", "TridentItemMixin")
+        clientMixin("FirstPersonHandsAndItemsRendererMixin", "MinecraftMixin", "MultiPlayerGameModeMixin")
     }
 }
