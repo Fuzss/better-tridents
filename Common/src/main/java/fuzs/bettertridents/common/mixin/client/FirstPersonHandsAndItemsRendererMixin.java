@@ -34,7 +34,7 @@ abstract class FirstPersonHandsAndItemsRendererMixin {
             return;
         }
 
-        float progress = Mth.clamp(Mth.sin(attack * Mth.PI), 0.0F, 1.0F);
+        float progress = Math.clamp(Mth.sin(attack * Mth.PI), 0.0F, 1.0F);
         poseStack.translate(0.0F,
                 TridentMeleeJabHandler.HOLD_UP_OFFSET * (1.0F - progress),
                 -TridentMeleeJabHandler.JAB_FORWARD_OFFSET * progress);

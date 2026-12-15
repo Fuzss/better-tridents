@@ -7,7 +7,6 @@ import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
@@ -26,17 +25,15 @@ public final class ModifyEnchantmentsHandler {
         // NO-OP
     }
 
-    public static boolean modifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, RegistryOps.RegistryInfoLookup lookup) {
+    public static void onModifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, HolderGetter.Provider lookup) {
         if (key == Enchantments.IMPALING) {
-            return modifyImpaling(builder, lookup);
-        } else {
-            return false;
+            modifyImpaling(builder, lookup);
         }
     }
 
-    private static boolean modifyImpaling(Enchantment.Builder builder, RegistryOps.RegistryInfoLookup lookup) {
+    private static void modifyImpaling(Enchantment.Builder builder, HolderGetter.Provider lookup) {
         if (!BetterTridents.CONFIG.get(CommonConfig.class).boostImpaling) {
-            return false;
+            return;
         }
 
         // Additionally, apply to entities that are in water or rain, next to the vanilla sensitive_to_impaling entity type.
@@ -52,6 +49,5 @@ public final class ModifyEnchantmentsHandler {
                         LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
                                 EntityPredicate.Builder.entity()
                                         .put(WetEntityPredicate.CODEC, WetEntityPredicate.INSTANCE))));
-        return true;
     }
 }

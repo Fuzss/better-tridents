@@ -3,6 +3,7 @@ package fuzs.bettertridents.common;
 import fuzs.bettertridents.common.config.CommonConfig;
 import fuzs.bettertridents.common.config.ServerConfig;
 import fuzs.bettertridents.common.handler.LoyalDropsHandler;
+import fuzs.bettertridents.common.handler.ModifyEnchantmentsHandler;
 import fuzs.bettertridents.common.handler.TridentAttachmentHandler;
 import fuzs.bettertridents.common.init.ModLootTables;
 import fuzs.bettertridents.common.init.ModRegistry;
@@ -16,6 +17,7 @@ import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingDeathCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingDropsCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingExperienceDropCallback;
 import fuzs.puzzleslib.common.api.event.v1.server.LootTableLoadCallback;
+import fuzs.puzzleslib.common.api.event.v1.server.ModifyEnchantmentsCallback;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -50,6 +52,7 @@ public class BetterTridents implements ModConstructor {
         LivingDropsCallback.EVENT.register(LoyalDropsHandler::onLivingDrops);
         LivingExperienceDropCallback.EVENT.register(LoyalDropsHandler::onLivingExperienceDrop);
         LootTableLoadCallback.EVENT.register(ModLootTables::onLootTableLoad);
+        ModifyEnchantmentsCallback.EVENT.register(ModifyEnchantmentsHandler::onModifyEnchantment);
         LivingDeathCallback.EVENT.register(TridentAttachmentHandler::onLivingDeath);
         LivingDropsCallback.EVENT.register(TridentAttachmentHandler::onLivingDrops);
         BuildCreativeModeTabContentsCallback.buildCreativeModeTabContents(CreativeModeTabs.INGREDIENTS)
